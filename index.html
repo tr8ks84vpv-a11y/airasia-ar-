@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AirAsia AR Baggage Sizer (56x36x23 cm)</title>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+  <style>
+    body { margin: 0; padding: 0; display: flex; justify-content: center; align-items: center; height: 100vh; background: #f0f0f0; }
+    model-viewer { width: 100%; height: 100%; }
+    .ar-button { background-color: #e60012; color: white; border: none; padding: 14px 28px; font-size: 18px; font-weight: bold; border-radius: 8px; position: absolute; bottom: 40px; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <model-viewer 
+    src="https://files.catbox.moe/k3np75.glb" 
+    alt="AirAsia AR Baggage Box 56x36x23 cm" 
+    ar 
+    ar-modes="webxr scene-viewer quick-look" 
+    camera-controls 
+    shadow-intensity="1">
+    
+    <button slot="ar-button" class="ar-button">
+      📱 เปิดกล้องส่อง AR (AirAsia Baggage)
+    </button>
+  </model-viewer>
+
+</body>
+</html>
