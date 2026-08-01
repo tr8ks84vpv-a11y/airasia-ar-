@@ -3,67 +3,68 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AirAsia AR Baggage Sizer (56x36x23 cm)</title>
-  
-  <!-- Import model-viewer Component -->
+  <title>AirAsia AR Baggage Sizer (56 x 36 x 23 cm)</title>
+  <!-- โหลดสคริปต์ <model-viewer> สำหรับใช้งาน AR Cross-Platform -->
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
-  
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { width: 100vw; height: 100vh; overflow: hidden; background-color: #f4f4f4; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
-    model-viewer { width: 100%; height: 100%; }
-    .ar-button {
-      background-color: #E60012;
-      color: #FFFFFF;
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f4f9;
+    }
+
+    model-viewer {
+      width: 100%;
+      height: 100%;
+      --poster-color: transparent;
+    }
+
+    /* ปุ่มเปิด AR สไตล์ AirAsia */
+    #ar-button {
+      background-color: #e60023;
+      color: white;
       border: none;
       border-radius: 30px;
       padding: 14px 28px;
       font-size: 16px;
       font-weight: bold;
       position: absolute;
-      bottom: 40px;
+      bottom: 30px;
       left: 50%;
       transform: translateX(-50%);
-      box-shadow: 0 4px 15px rgba(230, 0, 18, 0.4);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
       cursor: pointer;
       z-index: 999;
-      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-    .info-badge {
-      position: absolute;
-      top: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(255, 255, 255, 0.9);
-      padding: 10px 20px;
-      border-radius: 20px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-      font-size: 14px;
-      font-weight: 600;
-      color: #333;
-      z-index: 999;
+
+    #ar-button:active {
+      transform: translateX(-50%) scale(0.96);
     }
   </style>
 </head>
 <body>
 
-  <div class="info-badge">
-    ✈️ AirAsia Carry-on Size: 56 x 36 x 23 cm
-  </div>
-
   <model-viewer 
-    src="Fantastic Fyyran-Tumelo.glb"
-    alt="AirAsia AR Baggage Box"
-    ar
-    ar-modes="webxr scene-viewer quick-look"
-    camera-controls
-    touch-action="pan-y"
+    src="Fantastic Fyyran-Tumelo.glb" 
+    ios-src="FabConvert.com_Fantastic+Fyyran-Tumelo+5.usdz"
+    alt="AirAsia Baggage Sizer 56x36x23 cm"
+    ar 
+    ar-modes="quick-look scene-viewer webxr" 
+    camera-controls 
     auto-rotate
     shadow-intensity="1">
     
-    <button slot="ar-button" class="ar-button">
-      📱 เปิดกล้องส่อง AR (AirAsia Baggage)
+    <button slot="ar-button" id="ar-button">
+      📷 ส่อง AR วัดขนาดกระเป๋า
     </button>
+
   </model-viewer>
 
 </body>
